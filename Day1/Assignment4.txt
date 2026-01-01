@@ -1,0 +1,20 @@
+1. select count(*) empno from emp;
+2. select min(sal),max(sal) from emp;
+3. select sal from emp where sal>3000 group by sal;
+4. select deptno, count(deptno) from emp group by deptno;
+5.select  EMPNO,ENAME, GENDER, JOB ,MGR, HIREDATE,  SAL, COMM, DEPTNO, BONUSID, PWD,  PHONE,   isActive from emp where sal in ((select max(sal) from emp), (select min(sal) from emp)) ;
+6. select job,sum(sal) from emp group by job;
+7.select deptno ,max(sal) from emp group by deptno;
+8.select job, avg(sal) from emp group by job;
+9. select count(*) as employeeCount from emp where deptno=20;
+10.  select deptno, job, count(*) as employeecount from emp where deptno=20 and job='manager' group by job;
+11. select  deptno,comm, count(*) from emp where deptno=20 and comm is NULL GROUP BY deptno, comm;
+12. select ename, sal from emp where deptno=10 and sal = (select max(sal) from emp where deptno=10);
+13.select * from emp where sal < (select avg(sal) 'avgMGR' from emp where job='manager');
+14. select deptno, job, avg(sal*12) from emp group by deptno, job order by deptno, job;
+15. select ename, count(ename) from emp where deptno=30 and comm is not null group by ename;
+16.select sal,job, avg(sal),max(sal),min(sal) from emp where job='clerk' or job='manager' group by sal, job;
+17.select deptno,job from emp where job='clerk' group by deptno,job having count(*)>1
+18.select ename,hiredate from emp where month(hiredate)=12;
+19. select ename,hiredate from emp where year(hiredate)=1980;
+20.

@@ -1,0 +1,97 @@
+1. select ename,job, hiredate from emp where hiredate > 1981-02-01 and hiredate <1981-05-30 order by hiredate;
+
+2. select ename, hiredate from emp where year (hiredate) = 1982;
+
+3.SELECT CURDATE() AS "Current Date";
+
+4.SELECT
+    ENAME AS 'Employee Name',
+    HIREDATE AS 'Hiredate',
+    SAL AS 'Salary',
+    DATE_ADD(
+        DATE_ADD(HIREDATE, INTERVAL 6 MONTH),
+        INTERVAL (9 - DAYOFWEEK(DATE_ADD(HIREDATE, INTERVAL 6 MONTH))) % 7 DAY
+    ) AS 'Review Date'
+FROM
+    EMP;
+
+
+.SELECT
+    ENAME AS 'Employee Name',
+    HIREDATE AS 'Hiredate',
+    SAL AS 'Salary',
+    CONCAT(
+        DATE_FORMAT(
+            DATE_ADD(
+                DATE_ADD(HIREDATE, INTERVAL 6 MONTH),
+                INTERVAL (9 - DAYOFWEEK(DATE_ADD(HIREDATE, INTERVAL 6 MONTH))) % 7 DAY
+            ),
+            '%W, the %D of %M, %Y'
+        )
+    ) AS 'Review Date'
+FROM
+    EMP;
+
+
+6. select ename, rpad(sal, 15, '$') as sal from emp;
+
+7.select ename, hiredate, dayname(hiredate) as day from emp order by weekday(hiredate);
+
+8.select *, odate from orders where  year(odate)  = 1986 order by odate;
+
+9. select dayname (current_date()) as day;
+
+10.SELECT
+    UPPER(ENAME) AS 'Name',
+    DATE_FORMAT(
+        HIREDATE,
+        '%D %M, %Y' 
+    ) AS 'Date of Joining'
+FROM
+    EMP
+WHERE
+    DEPTNO = 10;
+
+11.
+
+12.select  * from emp where month(hiredate) = 12;
+
+13. select  *,  dayname(hiredate), ename from emp where ename="king";
+
+14.select  *,  monthname(hiredate), ename from emp where ename="martin";
+
+15. select *,ename,hiredate,  datediff(curdate(), hiredate) as dateDifference from emp  where ename="Adams";
+
+16.select date_add(curdate(), interval 15 day) as FiftenDayslater;
+
+17. select * , hiredate from emp where monthname(hiredate=12);
+
+18. select *, hiredate from emp where year(hiredate)>1980;
+
+19.
+
+20.select distinct  ename,  length(ename) from emp;
+SELECT
+    ENAME AS 'Name',
+    DATE_FORMAT(HIREDATE, '%m/%d/%Y') AS 'Hiredate'
+FROM
+    EMP
+WHERE
+    DEPTNO = 20;
+
+21.SELECT
+    ENAME AS 'Name',
+    DATE_FORMAT(HIREDATE, '%m/%d/%Y') AS 'Hiredate'
+FROM
+    EMP
+WHERE
+    DEPTNO = 20;
+
+22. select ename, dayname(hiredate) as day from emp where ename='Smith';
+
+23. SELECT    ENAME,    JOB,    FORMAT(HIREDATE, '''The ''ddo'' of ''MMM''. ''yyyy')  FROM    EMP WHERE    JOB = 'ANALYST';
+
+
+24.SELECT    DEPTNO AS "Department Number",    SUM(12 * (SAL + COALESCE(COMM, 1000))) FROM    EMP GROUP BY    DEPTNO;
+
+25.SELECT    ENAME ,    EMPNO ,    CASE EMPNO WHEN 7788 THEN 'CLARK'        WHEN 7698 THEN 'BLAKE'  WHEN 7566 THEN 'JONES'  ELSE 'KING' END FROM    EMP ORDER BY  EMPNO;

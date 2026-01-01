@@ -1,0 +1,13 @@
+1. select * from emp;
+
+
+
+13.  select sal oldSalary, sal*3 newSalary, (select newSalary-oldSalary) diff from emp;
+
+14. select ename, sal, 3*sal as newsal, concat (ename , " earns " , sal , " monthly, but wants salary " , 3*sal) as dream_salary from emp;
+
+
+15.
+
+
+16.  select REPID as id, CUSTID as customerId, CUSTNAME as customerName, PRODID as productId, PRODNAME as productName, AMOUNT as prize from sales;
